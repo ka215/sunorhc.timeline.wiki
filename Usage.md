@@ -33,7 +33,7 @@ Note: The instantiated timeline component is automatically registered to the glo
   or
   ```js
   (async () => {
-    const ST = await Timeline.create('myTimeline', { options... })
+    const ST = await Sunorhc.Timeline.create('myTimeline', { options... })
     console.log('Timeline instancenated:', ST.getOptions())
   })()
   ```
