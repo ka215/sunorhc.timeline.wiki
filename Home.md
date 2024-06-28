@@ -40,6 +40,7 @@ For detailed documentation, please refer to the following pages:
 - [Installation](https://github.com/ka215/sunorhc.timeline/wiki/Installation)
 - [Usage](https://github.com/ka215/sunorhc.timeline/wiki/Usage)
 - [Options Reference](https://github.com/ka215/sunorhc.timeline/wiki/Options-Reference)
+- [Events](https://github.com/ka215/sunorhc.timeline/wiki/Events)
 
 ## Contributing
 
