@@ -8,102 +8,121 @@ If you prepare option settings as an external JSON file, you must create the JSO
 |Property |Type |Default |Description
 |start |string \| Date |`currently` |Start date and time of the timeline to be generated. If omitted, it will be set to `currently` and the current date and time will be automatically calculated to be the center of the scale.
 |end |string \| Date |`auto` |End date and time of the timeline to be generated. If omitted, it will be set to `auto` and the offset from the start date and time will be automatically calculated according to the specified scale.
-|timezone |string |`UTC` |The time zone to use. Time zone names correspond to the Zone and Link names of the [IANA Time Zone Database](https://www.iana.org/time-zones). If omitted, `UTC` is used. For a list of available time zone names, please [refer to this](https://en.wikipedia.org/wiki/List_of_tz_database_time_zones).
+|timezone |string |`UTC` |The time zone to use. Time zone names correspond to the Zone and Link names of the https://www.iana.org/time-zones[IANA Time Zone Database]. If omitted, `UTC` is used. For a list of available time zone names, please https://en.wikipedia.org/wiki/List_of_tz_database_time_zones[refer to this].
 |scale |string |`day` |The base scale of the timeline to be generated. It is used as the base unit of the timeline ruler. The settable scale units are `year`, `month`, `week`, `day`, `weekday`, `hour`, `minute`, `second` or `millisecond`. The default is `day` if omitted.
-|header |<<LandmarkRole>> |- |The content setting for the header of the timeline component. For more information, see the section item of <<LandmarkRole>>.
-|footer |<<LandmarkRole>> |- |The content setting for the footer of the timeline component. For more information, see the section item of <<LandmarkRole>>.
-|sidebar |<<SidebarRole>> |- | 
-|ruler |<<RulerRole>> |- |
-|events |string \| Object[] |"" | 
-|layout |<<Layouts>> |- |
-|effects |<<Effects>> |- | 
-|theme |<<ThemeConfig>> |- |  
-|useStorage |string |`sessionStorage` |
-|zoomable |boolean |`false` |  
-|file |string \| null |undefined |  
-|extends |Record<string, any> |undefined |  
-|debug |boolean |`false` |  
+|header |<<LandmarkRole>> |- |The content configuration for the header of the timeline component. See the <<LandmarkRole>> section item for more information.
+|footer |<<LandmarkRole>> |- |The content configuration for the footer of the timeline component. See the <<LandmarkRole>> section item for more information.
+|sidebar |<<SidebarRole>> |- |The content configuration for the sidebar of the timeline component. See the <<SidebarRole>> section item for more information. 
+|ruler |<<RulerRole>> |- |The content configuration for the ruler of the timeline component. See the <<RulerRole>> section item for more information.
+|events |string \| Object[] |"" |A collection setting for event nodes to be placed on the timeline canvas. You can directly specify an array as a collection of event nodes, or load an external JSON file that contains an event node collection. When specifying an external JSON file, an absolute path as a URL, or a relative path from the core JS file of the library. Details of event node collections are explained in the https://github.com/ka215/sunorhc.timeline/wiki/Events[Events] section.
+|layout |<<Layouts>> |- |In this property configures the overall appearance of the timeline component, see the <<Layouts>> section item for more information.
+|effects |<<Effects>> |- |This property allows to configure the behavior of various actions that occur in the timeline component. See the <<Effects>> section item for more information.
+|theme |<<ThemeConfig>> |- |This property allows to set a theme for the timeline component. A theme is primarily a set of rules that control the color scheme of its appearance. See the <<ThemeConfig>> section item for more information.
+|useStorage |string |`sessionStorage` |Sunorhc.Timeline has a mechanism to minimize processing delays by caching event data loaded into components in web storage, eliminating the need to re-acquire event data or perform analysis calculations when various events occur. This property allows you to select the web storage to save the cached data from `sessionStorage` and `localStorage`.
+|zoomable |boolean |`false` |Toggles whether to enable the zoom function, which changes the display scale in real time by double-clicking (double-tapping) the timeline ruler or canvas. When omitted, the default value is `false`, and the zoom function is disabled.
+|file |string \| null |undefined |By specifying the path of a valid external JSON file in this property, the timeline option settings included in the loaded JSON will be overridden. If this property is the only timeline option object, the option settings can be completed with just the external JSON file. This is the same as specifying an external JSON file in the `data-options` attribute of the timeline container element.  
+|extends |Record<string, any> |undefined |This property is a container for adding your own extended settings. You can register your own settings and functions in advance to use them from various hook methods of the timeline after instantiation. 
+|debug |boolean |`false` |Toggles whether to enable debug mode. When debug mode is enabled, details such as the timeline status and errors will be output to the browser console. It is automatically enabled during library development, and log stacking is performed by the bundled logger "pino".
 |===
 
 ### LandmarkRole
 
+The landmark area is reserved as a dedicated header and footer above and below the timeline content generated by Sunorhc.Timeline. This is an option object for setting the content configuration of this landmark area.
+
 [cols="<,^e,^,<",options="header"]
 |===
 |Property |Type |Default |Description
-|display |boolean |`false` |
-|label |string | undefined | 
-|id |string | undefined | 
-|flexDirection |string | undefined | 
-|textAlign |string | undefined | 
-|textColor |string | undefined | 
-|textStyles |string | undefined | 
-|textClass |string | undefined | 
+|display |boolean |`false` |Toggles whether the specified landmark area is displayed.
+|label |string | undefined |This is the body of the content displayed in the landmark area. If the landmark area is a header, it is marked up with the `<h2>` element, and if it is a footer, it is marked up with the `<p>` element. If the content includes HTML, please perform appropriate escaping.
+|id |string | undefined |You can specify the `id` attribute to be assigned to the parent element of the landmark area.
+|flexDirection |string | undefined |The parent element of the landmark element is a FlexBox. This property allows you to specify the content direction of the FlexBox as `row` or `column`. If omitted, the default CSS value `row` is applied.
+|textAlign |string | undefined |You can specify the alignment of the landmark element.
+|textColor |string | undefined |You can specify the text color of landmark elements.
+|textStyles |string | undefined |You can add inline styles to landmark elements.
+|textClass |string | undefined |You can add a `class` attribute to a landmark element. Which can be used to style the landmark element using a class name from an external styling framework.
 |===
 
 ### SidebarRole
 
+Sunorhc.Timeline allows you to place row lists as sidebars on the left and right of the timeline canvas. This is an option object specification for configuring the sidebar.
+For a more detailed explanation of sidebar expressions, please refer to the dedicated https://github.com/ka215/sunorhc.timeline/wiki/Sidebar[Sidebar] section.
+
 [cols="<,^e,^,<",options="header"]
 |===
 |Property |Type |Default |Description
-|placement |string |`both` |
-|sticky |boolean |`false` |
-|overlay |boolean |`false` |
-|width |number \| string |`150px` |
-|itemHeight |number \| string |`80px` |
-|items |Object[] |`[]` |
+|placement |string |`both` |Sets the position where the sidebar is displayed. Possible values ​​are `both`, `left`, `right`, and `none`. The default is `both`, which places the sidebar on both the left and right sides.
+|sticky |boolean |`false` |This property is not supported in the current version.
+|overlay |boolean |`false` |This property is not supported in the current version.
+|width |number \| string |`150px` |The width of the sidebar. You can specify a valid CSS value with units or a number. If you specify only a number, it will be applied as a pixel value.
+|itemHeight |number \| string |`80px` |The height of one item in the sidebar (this will same one line height for the timeline). You can specify any valid CSS value using units or numbers. If you specify only a number, it will be applied as a pixel value.
+|items |Object[] |`[]` |Specifies an array containing per-sidebar item details. For detailed sidebar item specifications, see the dedicated https://github.com/ka215/sunorhc.timeline/wiki/Sidebar[Sidebar] section.
 |===
+
+NOTE: In the current version, if no sidebar items are defined, regardless of whether the sidebar is visible or hidden, instantiating the timeline will fail. Please set at least one sidebar item.
 
 ### RulerRole
 
+Sunorhc.Timeline places rulers above and below the timeline canvas according to the reference scale. This is an optional object specification for configuring the rulers.
+For a detailed explanation of the rulers, please also see the dedicated https://github.com/ka215/sunorhc.timeline/wiki/Ruler[Ruler] section.
+
 [cols="<,^e,^,<",options="header"]
 |===
 |Property |Type |Default |Description
-|placement |string |`both` |
-|truncateLowers |boolean |`false` |Whether to truncate rulers below the updated scale when zooming, default to false.
-|firstDayOfWeek |number |`0` |Weekday number 0 equal Sunday, default to 0 (American format).
-|minGrainWidth |number \| string |`48px` | 
-|filters |<<RulerFilter>> |undefined | 
-|top |<<RulerConfig>> |- | 
-|bottom |<<RulerConfig>> |- | 
+|placement |string |`both` |Sets the position where the ruler is displayed. Possible values ​​are `both`, `top`, `bottom`, and `none`. The default is `both`, which places the ruler on both the top and bottom positions.
+|truncateLowers |boolean |`false` |Whether to truncate the display of rulers belonging to scales lower than the updated reference scale when zooming. Truncated scales will not be displayed or rendered. Disabled if zooming is not enabled. Default is false, which means lower scales will not be truncated.
+|firstDayOfWeek |number |`0` |You can define the first day of the week. This changes the base index for the week calculation on the scale and affects the week display on the ruler. Day number `0` corresponds to Sunday, default is `0` (American format).
+|minGrainWidth |number \| string |`48px` |Specifies the width of one tick mark when the reference scale is displayed as a ruler. It can be specified as a valid CSS value with units or a number. If specified as a number, it will be treated as a pixel value. 
+|filters |https://github.com/ka215/sunorhc.timeline/wiki/Ruler#RulerFilter[RulerFilter] |undefined |You can filter and customize the item names displayed in the ruler. This is mainly useful for translating the ruler notation into a specific language. See the https://github.com/ka215/sunorhc.timeline/wiki/Ruler#RulerFilter[RulerFilter] section for more information.
+|top |https://github.com/ka215/sunorhc.timeline/wiki/Ruler#RulerConfig[RulerConfig] |- |Specifies an options object containing detailed settings for the top ruler, please refer to the dedicated https://github.com/ka215/sunorhc.timeline/wiki/Ruler#RulerConfig[RulerConfig] section for details. 
+|bottom |https://github.com/ka215/sunorhc.timeline/wiki/Ruler#RulerConfig[RulerConfig] |- |Specifies an options object containing detailed settings for the bottom ruler, please refer to the dedicated https://github.com/ka215/sunorhc.timeline/wiki/Ruler#RulerConfig[RulerConfig] section for details.
 |===
 
 ### Layouts
 
+This is an options object specification for specifying various settings for the overall appearance of the timeline component.
+
 [cols="<,^e,^,<",options="header"]
 |===
 |Property |Type |Default |Description
-|elevation |number |undefined |
-|outlined |string |`inside` | 
-|outlineCorner |string |`rounded` |
-|outlineStyle |string |`solid` |
-|hideScrollbar |boolean |`true` |Whether to hide scrollbars for overflow elements in the timeline element. Default to true if omitted.
-|eventsBackground |string |`plaid` |
-|width |number \| string |`auto` | 
-|height |number \| string |`auto` | 
+|elevation |number |undefined |Adds a shadow to make the entire Timeline component appear to be raised. The strength of the shadow changes depending on the elevation level. The specifiable levels are `0` to `4`, with no shadow being added at the default value of `0`. This setting is valid when the rendering mode is light mode.
+|outlined |string |`both` |Controls the border that is displayed on the timeline component. Possible values ​​are `inside`, `outside`, `both`, and `none`. The default is `both`, which means that the border is displayed on all of the timeline, including landmark areas.
+|outlineCorner |string |`squared` |Specifies the style of the border corners displayed on the timeline component. Possible values ​​are `rounded` or `squared`. The default is `squared`, which results in sharp corners.
+|outlineStyle |string |`solid` |Specifies the line style of the border displayed on the timeline component. Possible values ​​are `solid` or `dotted`. The default is `solid`, which results in a thin solid line.
+|hideScrollbar |boolean |`true` |A toggle to hide scrollbars for overflow elements in the timeline element. If omitted, the default is true and scrollbars will not be displayed. We recommend keeping the setting to not display scrollbars unless there is a special reason.
+|eventsBackground |string |`plaid` |You can specify the background style of the timeline canvas on which the event nodes are placed. Whether this setting takes effect depends on the browser's CSS implementation, so it may not be supported in browsers such as smart devices. The possible values ​​are `striped`, `grid`, `toned`, `plaid`, or `none`.
+|width |number \| string |`auto` |You can specify the overall width of the timeline container. The initial value `auto` depends on the width of the parent element of the timeline container. To specify a fixed value, you can set a valid value or a number as the CSS with property. If a number is specified, it will be interpreted as a pixel value.  
+If the width of the content part exceeds the display area, the content part will overflow and scrolling by dragging will be enabled.
+|height |number \| string |`auto` |You can specify the height of the content part of the timeline excluding the landmark area. The initial value `auto` depends on the height of the parent element. To specify a fixed value, you can set the CSS height property to a valid value or a number. If you specify a number, it will be interpreted as a pixel value.  
+If the height of the content part exceeds the display area, the content part will overflow and scrolling by dragging will be enabled.
 |rtl |boolean |`false` |Whether the content direction within the timeline element is right-to-left. Default to false if omitted.
 |===
 
 ### Effects
 
+This is the object that configures event control and various behaviors within the timeline component.  
+For a detailed explanation of which events can be bound etc. please refer to the dedicated https://github.com/ka215/sunorhc.timeline/wiki/Effects[Effects] section.
+
 [cols="<,^e,^,<",options="header"]
 |===
 |Property |Type |Default |Description
-|presentTime |boolean |`false` | 
-|defaultAlignment |string \| number |`latest` | 
+|presentTime |boolean |`false` |Toggles whether the current date and time columns are marked with a highlight according to the reference scale when the visible range of the timeline canvas includes the current date and time.
+|defaultAlignment |string \| number |`latest` |When the initial rendering of the timeline component is completed, the position of the timeline canvas is automatically adjusted. The specifiable values ​​are `left`, `begin`, `center`, `right`, `end`, `current`, `currently`, `latest`, or the numeric value of the event ID of a specific event node. The initial value is `latest`, which focuses on the latest event node in the display range of the timeline. If there is no corresponding event, no alignment is performed.
 |cacheExpiration |string \| number |`always` |Set an expiration time cached all events. A number is seconds from cached, always reset cache when initialize library if `always`, ever cached at no-expires into specific storage if `none`.
-|hoverEvent |boolean |`false` |
-|onClickEvent |Action |`normal` | 
-|template |Object |undefined | 
+|hoverEvent |boolean |`false` |Toggles whether a specific event will be fired when the cursor hovers over an event node placed on the timeline canvas. Enabling this hover event will cause a tooltip to be displayed when the event is fired. This event is not supported on touch devices.
+|onClickEvent |Action |`normal` |Toggles whether to enable the event to display details of the event data when you click or tap an event node on the timeline canvas. You can specify the type of event to be generated, and the available events are `normal`, `modal`, `custom`, and `none`. If omitted, the default value `normal` will be used, and event data details can be extracted into the element has id attribute of `sunorhc-timeline-event-details`.
+|template |Object |undefined |You can define templates for displaying various events that occur in the timeline component. You can specify multiple events at once in object format, and the property name becomes the event type. Valid property names are `tooltip`, `modal`, `details`, and `custom`. Details on how to define various templates will be explained separately in the https://github.com/ka215/sunorhc.timeline/wiki/Effects[Effects] section.
 |===
 
 ### ThemeConfig
 
+Themes are a mechanism for controlling the color scheme of the timeline component. The current version does not implement theme customization functionality and only supports limited settings.
+
 [cols="<,^e,^,<",options="header"]
 |===
 |Property |Type |Default |Description
-|name |string |`default` |
+|name |string |`default` |Specifies the theme name to be applied to the timeline component. The initial value is `default`, which is the system origin theme.
 |theme |Record<string, any> |undefined | 
 |event |Record<string, any> |undefined |
 |hookEventColors |any |undefined | 
-|hookChangeModeClass |string |undefiend |
+|hookChangeModeClass |string |undefiend |When you want to simulate a change in the browser's rendering mode by updating a class name instead of using a media query, you can specify the class name that will be added to change the mode. When the timeline component detects that the class name specified here has been added to the document, it will forcibly change the rendering mode.
 |===
