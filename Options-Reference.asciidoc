@@ -1,0 +1,109 @@
+## Timeline Options
+
+This section describes the specification of an options object that you set to the factory method when instantiating a timeline.  
+If you prepare option settings as an external JSON file, you must create the JSON format according to this type specification. Note that if you want to include functions in the settings, they are not supported in JSON files, so you will need to use a method such as overriding the function settings separately using the initialization method.
+
+[cols="<,^e,^,<",options="header"]
+|===
+|Property |Type |Default |Description
+|start |string \| Date |`currently` |Start date and time of the timeline to be generated. If omitted, it will be set to `currently` and the current date and time will be automatically calculated to be the center of the scale.
+|end |string \| Date |`auto` |End date and time of the timeline to be generated. If omitted, it will be set to `auto` and the offset from the start date and time will be automatically calculated according to the specified scale.
+|timezone |string |`UTC` |The time zone to use. Time zone names correspond to the Zone and Link names of the [IANA Time Zone Database](https://www.iana.org/time-zones). If omitted, `UTC` is used. For a list of available time zone names, please [refer to this](https://en.wikipedia.org/wiki/List_of_tz_database_time_zones).
+|scale |string |`day` |The base scale of the timeline to be generated. It is used as the base unit of the timeline ruler. The settable scale units are `year`, `month`, `week`, `day`, `weekday`, `hour`, `minute`, `second` or `millisecond`. The default is `day` if omitted.
+|header |<<LandmarkRole>> |- |The content setting for the header of the timeline component. For more information, see the section item of <<LandmarkRole>>.
+|footer |<<LandmarkRole>> |- |The content setting for the footer of the timeline component. For more information, see the section item of <<LandmarkRole>>.
+|sidebar |<<SidebarRole>> |- | 
+|ruler |<<RulerRole>> |- |
+|events |string \| Object[] |"" | 
+|layout |<<Layouts>> |- |
+|effects |<<Effects>> |- | 
+|theme |<<ThemeConfig>> |- |  
+|useStorage |string |`sessionStorage` |
+|zoomable |boolean |`false` |  
+|file |string \| null |undefined |  
+|extends |Record<string, any> |undefined |  
+|debug |boolean |`false` |  
+|===
+
+### LandmarkRole
+
+[cols="<,^e,^,<",options="header"]
+|===
+|Property |Type |Default |Description
+|display |boolean |`false` |
+|label |string | undefined | 
+|id |string | undefined | 
+|flexDirection |string | undefined | 
+|textAlign |string | undefined | 
+|textColor |string | undefined | 
+|textStyles |string | undefined | 
+|textClass |string | undefined | 
+|===
+
+### SidebarRole
+
+[cols="<,^e,^,<",options="header"]
+|===
+|Property |Type |Default |Description
+|placement |string |`both` |
+|sticky |boolean |`false` |
+|overlay |boolean |`false` |
+|width |number \| string |`150px` |
+|itemHeight |number \| string |`80px` |
+|items |Object[] |`[]` |
+|===
+
+### RulerRole
+
+[cols="<,^e,^,<",options="header"]
+|===
+|Property |Type |Default |Description
+|placement |string |`both` |
+|truncateLowers |boolean |`false` |Whether to truncate rulers below the updated scale when zooming, default to false.
+|firstDayOfWeek |number |`0` |Weekday number 0 equal Sunday, default to 0 (American format).
+|minGrainWidth |number \| string |`48px` | 
+|filters |<<RulerFilter>> |undefined | 
+|top |<<RulerConfig>> |- | 
+|bottom |<<RulerConfig>> |- | 
+|===
+
+### Layouts
+
+[cols="<,^e,^,<",options="header"]
+|===
+|Property |Type |Default |Description
+|elevation |number |undefined |
+|outlined |string |`inside` | 
+|outlineCorner |string |`rounded` |
+|outlineStyle |string |`solid` |
+|hideScrollbar |boolean |`true` |Whether to hide scrollbars for overflow elements in the timeline element. Default to true if omitted.
+|eventsBackground |string |`plaid` |
+|width |number \| string |`auto` | 
+|height |number \| string |`auto` | 
+|rtl |boolean |`false` |Whether the content direction within the timeline element is right-to-left. Default to false if omitted.
+|===
+
+### Effects
+
+[cols="<,^e,^,<",options="header"]
+|===
+|Property |Type |Default |Description
+|presentTime |boolean |`false` | 
+|defaultAlignment |string \| number |`latest` | 
+|cacheExpiration |string \| number |`always` |Set an expiration time cached all events. A number is seconds from cached, always reset cache when initialize library if `always`, ever cached at no-expires into specific storage if `none`.
+|hoverEvent |boolean |`false` |
+|onClickEvent |Action |`normal` | 
+|template |Object |undefined | 
+|===
+
+### ThemeConfig
+
+[cols="<,^e,^,<",options="header"]
+|===
+|Property |Type |Default |Description
+|name |string |`default` |
+|theme |Record<string, any> |undefined | 
+|event |Record<string, any> |undefined |
+|hookEventColors |any |undefined | 
+|hookChangeModeClass |string |undefiend |
+|===
